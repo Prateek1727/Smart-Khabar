@@ -1,36 +1,173 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartKhabar - AI-Powered News Aggregator
+
+SmartKhabar is a personalized AI news companion that delivers intelligent, bite-sized summaries tailored to your interests, preferred tone, and reading time constraints.
+
+## Features
+
+- **Personalized News Feed**: AI-powered content matching based on your preferences
+- **Intelligent Summarization**: Tone-adapted summaries with configurable reading time
+- **Semantic Search**: FAISS-powered vector search for relevant content discovery
+- **Multi-Source Aggregation**: Collects news from CNN, BBC, TechCrunch, and Hacker News
+- **Learning System**: Adapts recommendations based on user interactions
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 with TypeScript and Tailwind CSS
+- **AI/ML**: Langchain for LLM orchestration, FAISS for vector search
+- **Database**: Supabase for user data and preferences
+- **APIs**: NewsAPI, OpenAI, Firecrawl for content collection and processing
+- **Deployment**: Vercel serverless architecture
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+- API keys for required services (see Environment Variables)
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd smartkhabar
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Configure your API keys in `.env.local`:
+- `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+- `NEWS_API_KEY` from NewsAPI
+- `OPENAI_API_KEY` for AI services
+- `FIRECRAWL_API_KEY` for web scraping
 
-## Learn More
+5. Run the development server:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+6. Check application health:
+```bash
+npm run health
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `SUPABASE_URL` | Supabase project URL | Yes |
+| `SUPABASE_ANON_KEY` | Supabase anonymous key | Yes |
+| `NEWS_API_KEY` | NewsAPI.org API key | Yes |
+| `OPENAI_API_KEY` | OpenAI API key for LLM services | Yes |
+| `FIRECRAWL_API_KEY` | Firecrawl API key for web scraping | Yes |
+| `NEXT_PUBLIC_APP_URL` | Application URL | No |
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/                 # Next.js app router
+│   ├── api/            # API routes
+│   └── ...             # Pages and layouts
+├── components/         # React components
+├── lib/               # Configuration and clients
+├── services/          # Business logic services
+├── types/             # TypeScript type definitions
+├── utils/             # Utility functions
+└── data/              # Static data and constants
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## API Endpoints
+
+- `GET /api/health` - Application health check
+- `GET /api/news/personalized` - Get personalized news feed
+- `GET/PUT /api/preferences` - Manage user preferences
+- `POST /api/articles/summary` - Generate article summary
+- `POST /api/interactions` - Track user interactions
+
+## Development
+
+### Type Checking
+```bash
+npm run type-check
+```
+
+### Linting
+```bash
+npm run lint
+```
+
+### Building
+```bash
+npm run build
+```
+
+### Testing
+```bash
+npm run test        # Run tests in watch mode
+npm run test:run    # Run tests once
+```
+
+## Deployment
+
+SmartKhabar is configured for deployment on Vercel with serverless functions and automated cron jobs.
+
+### Quick Deploy
+
+1. **Prepare deployment:**
+```bash
+npm run deploy:prepare
+```
+
+2. **Deploy to Vercel:**
+```bash
+npm run vercel:deploy        # Production
+npm run vercel:deploy:preview # Preview
+```
+
+### Environment Setup
+
+1. **Validate local environment:**
+```bash
+npm run env:validate
+```
+
+2. **Generate Vercel environment commands:**
+```bash
+npm run env:commands
+```
+
+3. **Test deployed application:**
+```bash
+npm run test:deployment https://your-app.vercel.app
+```
+
+### Deployment Features
+
+- **Serverless Functions**: Optimized memory and timeout settings
+- **Cron Jobs**: Automated news collection every 2 hours
+- **Security Headers**: CORS, XSS protection, and content security
+- **Performance**: CDN optimization and response caching
+- **Monitoring**: Health checks and performance endpoints
+
+For detailed deployment instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+## Contributing
+
+1. Follow the existing code style and TypeScript conventions
+2. Add tests for new functionality
+3. Update documentation as needed
+4. Ensure all environment variables are documented
+
+## License
+
+This project is licensed under the MIT License.
