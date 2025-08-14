@@ -2,7 +2,7 @@
 
 const https = require('https');
 
-const API_KEY = 'pub_e8c106a8823d403883afbf5b75f25f59';
+const API_KEY = process.env.NEWSDATA_API_KEY || 'your_newsdata_api_key_here';
 const BASE_URL = 'https://newsdata.io/api/1';
 
 async function testNewsDataAPI() {

@@ -205,7 +205,7 @@ class NewsDataProductionTester {
     console.log('\n🔗 Testing NewsData.io API Directly...');
     
     // Test if NewsData.io API key works directly
-    const newsDataApiKey = 'pub_e8c106a8823d403883afbf5b75f25f59'; // From .env.production
+    const newsDataApiKey = process.env.NEWSDATA_API_KEY || 'your_newsdata_api_key_here';
     
     try {
       const testUrl = `https://newsdata.io/api/1/news?apikey=${newsDataApiKey}&language=en&size=1`;

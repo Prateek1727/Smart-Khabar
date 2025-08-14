@@ -70,20 +70,20 @@ export class PuppeteerScraper {
   async scrapeUrl(url: string): Promise<ScrapedContent> {
     try {
       await this.initialize();
-      
+
       if (!this.browser) {
         throw new Error('Failed to initialize browser');
       }
 
       const page = await this.browser.newPage();
-      
+
       // Configure page
       await this.configurePage(page);
-      
+
       // Navigate to URL
-      await page.goto(url, { 
+      await page.goto(url, {
         waitUntil: 'networkidle2',
-        timeout: this.config.timeout 
+        timeout: this.config.timeout
       });
 
       // Wait for content to load
@@ -95,7 +95,7 @@ export class PuppeteerScraper {
 
       // Extract content
       const content = await this.extractContent(page, url);
-      
+
       await page.close();
       return content;
 
@@ -115,13 +115,13 @@ export class PuppeteerScraper {
    */
   async scrapeUrls(urls: string[], concurrency: number = 3): Promise<ScrapedContent[]> {
     const results: ScrapedContent[] = [];
-    
+
     // Process URLs in batches to avoid overwhelming the browser
     for (let i = 0; i < urls.length; i += concurrency) {
       const batch = urls.slice(i, i + concurrency);
       const batchPromises = batch.map(url => this.scrapeUrl(url));
       const batchResults = await Promise.allSettled(batchPromises);
-      
+
       batchResults.forEach((result, index) => {
         if (result.status === 'fulfilled') {
           results.push(result.value);
@@ -146,10 +146,10 @@ export class PuppeteerScraper {
   private async configurePage(page: Page): Promise<void> {
     // Set viewport
     await page.setViewport(this.config.viewport);
-    
+
     // Set user agent
     await page.setUserAgent(this.config.userAgent);
-    
+
     // Disable images if configured
     if (!this.config.enableImages) {
       await page.setRequestInterception(true);
@@ -186,7 +186,7 @@ export class PuppeteerScraper {
       const titleElement = document.querySelector('title');
       const h1Element = document.querySelector('h1');
       const ogTitleElement = document.querySelector('[property="og:title"]');
-      
+
       if (titleElement) {
         title = titleElement.textContent || '';
       } else if (h1Element) {
@@ -197,7 +197,7 @@ export class PuppeteerScraper {
 
       // Extract description
       const descElement = document.querySelector('meta[name="description"]') ||
-                         document.querySelector('meta[property="og:description"]');
+        document.querySelector('meta[property="og:description"]');
       const description = (descElement as HTMLMetaElement)?.content || '';
 
       // Extract main content
@@ -219,7 +219,7 @@ export class PuppeteerScraper {
           // Remove script and style elements
           const scripts = element.querySelectorAll('script, style, nav, header, footer, aside');
           scripts.forEach(el => el.remove());
-          
+
           mainContent = element.textContent || '';
           if (mainContent.length > 100) break;
         }
@@ -246,9 +246,9 @@ export class PuppeteerScraper {
       for (const selector of dateSelectors) {
         const element = document.querySelector(selector);
         if (element) {
-          publishedAt = (element as HTMLMetaElement).content || 
-                       (element as HTMLTimeElement).dateTime ||
-                       element.textContent || '';
+          publishedAt = (element as HTMLMetaElement).content ||
+            (element as HTMLTimeElement).dateTime ||
+            element.textContent || '';
           if (publishedAt) break;
         }
       }
@@ -284,8 +284,8 @@ export class PuppeteerScraper {
       for (const selector of imageSelectors) {
         const element = document.querySelector(selector);
         if (element) {
-          imageUrl = (element as HTMLMetaElement).content || 
-                    (element as HTMLImageElement).src || '';
+          imageUrl = (element as HTMLMetaElement).content ||
+            (element as HTMLImageElement).src || '';
           if (imageUrl) break;
         }
       }
